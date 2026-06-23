@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internee.pk | Two-Factor Authentication</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 { color: #2d6a4f; font-size: 24px; margin-bottom: 10px; }
+        p { color: #666; font-size: 14px; margin-bottom: 25px; }
+        .secret-box {
+            background: #f0f4f0;
+            border: 2px dashed #2d6a4f;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .secret-box p { color: #333; font-size: 13px; margin-bottom: 8px; }
+        .secret-key {
+            font-family: monospace;
+            font-size: 16px;
+            color: #0f3460;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 6px; color: #333; font-weight: 600; font-size: 14px; }
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 6px;
+            transition: border-color 0.3s;
+        }
+        input:focus { outline: none; border-color: #2d6a4f; }
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover { background: #1b4332; }
+        .alert {
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .alert-danger { background: #ffe0e0; color: #c0392b; }
+        .steps {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .steps p { color: #555; font-size: 13px; margin-bottom: 5px; }
+        .steps ol { padding-left: 20px; color: #555; font-size: 13px; }
+        .steps li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔑 Two-Factor Authentication</h1>
+        <p>Enter the 6-digit code from Google Authenticator</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="steps">
+            <p><strong>📱 First time setup:</strong></p>
+            <ol>
+                <li>Install <strong>Google Authenticator</strong> on your phone</li>
+                <li>Tap "+" → "Enter setup key"</li>
+                <li>Enter the secret key below</li>
+                <li>Enter the 6-digit code shown</li>
+            </ol>
+        </div>
+
+        <div class="secret-box">
+            <p>Your 2FA Secret Key:</p>
+            <div class="secret-key">{{ secret }}</div>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>6-Digit Authentication Code</label>
+                <input type="text" name="token" placeholder="000000" maxlength="6" required autofocus>
+            </div>
+            <button type="submit" class="btn">Verify & Login</button>
+        </form>
+    </div>
+</body>
+</html>

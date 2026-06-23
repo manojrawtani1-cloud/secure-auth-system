@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internee.pk | Security Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f0;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: #2d6a4f;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .navbar h1 { font-size: 20px; }
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .container { padding: 30px; max-width: 1000px; margin: 0 auto; }
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #2d6a4f;
+        }
+        .welcome h2 { color: #2d6a4f; font-size: 22px; margin-bottom: 5px; }
+        .welcome p { color: #666; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 25px; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .card .icon { font-size: 40px; margin-bottom: 10px; }
+        .card h3 { color: #333; font-size: 16px; margin-bottom: 5px; }
+        .card p { color: #666; font-size: 13px; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .badge-green { background: #d4edda; color: #2d6a4f; }
+        .badge-blue { background: #d0e8ff; color: #0f3460; }
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .info-card h3 { color: #333; margin-bottom: 15px; font-size: 18px; }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .info-row span:first-child { color: #666; }
+        .info-row span:last-child { color: #333; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🔐 Internee.pk Security Dashboard</h1>
+        <a href="/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+
+    <div class="container">
+        <div class="welcome">
+            <h2>Welcome back, {{ name }}! 👋</h2>
+            <p>You are securely logged in with 2FA verification and AES-256 encrypted credentials.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon">🔐</div>
+                <h3>AES-256 Encryption</h3>
+                <p>All passwords encrypted with military-grade AES-256</p>
+                <span class="badge badge-green">✅ Active</span>
+            </div>
+            <div class="card">
+                <div class="icon">📱</div>
+                <h3>Two-Factor Auth</h3>
+                <p>Google Authenticator TOTP verified successfully</p>
+                <span class="badge badge-green">✅ Verified</span>
+            </div>
+            <div class="card">
+                <div class="icon">🔑</div>
+                <h3>OAuth 2.0</h3>
+                <p>Secure token-based authentication protocol</p>
+                <span class="badge badge-blue">🔵 Enabled</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>📋 Session Information</h3>
+            <div class="info-row">
+                <span>Logged in as</span>
+                <span>{{ email }}</span>
+            </div>
+            <div class="info-row">
+                <span>Authentication Method</span>
+                <span>Password + 2FA (TOTP)</span>
+            </div>
+            <div class="info-row">
+                <span>Encryption Standard</span>
+                <span>AES-256-CBC</span>
+            </div>
+            <div class="info-row">
+                <span>2FA Status</span>
+                <span>✅ Verified</span>
+            </div>
+            <div class="info-row">
+                <span>Session Security</span>
+                <span>🔒 Secure</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
